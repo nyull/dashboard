@@ -1,5 +1,45 @@
-  ------------------------
-  title : "Something"
-  author: "Ryan Alegria"
-  format: dashboard
-  ------------------------
+---
+title: "Student Dropout Risk Assessment"
+author: "Ryan Alegria"
+format: dashboard
+---
+
+```{r}
+library("ggplot2")
+library("tidyverse")
+df <- read.csv("student_dropout_risk_2026.csv")
+bar_df <- df |>
+  count(semester, family_income_level)
+```
+
+# Data
+
+## Row {height="50%"}
+
+```{r}
+ggplot() +
+  geom_col(
+    data = bar_df,
+    aes(x = factor(semester), y = n / 600, fill = family_income_level)
+  ) +
+  stat_summary(
+    data = df,
+    aes(x = factor(semester), y = dropout * 100, color = study_mode, group = study_mode),
+    fun = mean,
+    geom = "pointrange"
+  ) +
+  stat_summary(
+    data = df,
+    aes(x = factor(semester), y = dropout * 100, color = study_mode, group = study_mode),
+    fun = mean,
+    geom = "line"
+  ) +
+  labs(
+    x = "Semester (1st - 4th Year)",
+    y = "Dropout Rate (%)",
+    fill = "Family Income",
+    color = "Study Mode"
+  )
+```
+
+# About
