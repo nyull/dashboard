@@ -14,14 +14,31 @@ bar_df <- df |>
 
 # Data
 
-## Row {height="50%"}
+## Row {height="30%"}
+
+### Column {width="33%"}
+
+```{r}
+#| content: valuebox
+#| title: "Placeholder"
+
+list(
+  icon = "award",
+  color = "#00ba38",
+  value = "Placeholder"
+)
+```
+
+### Column {width="33%"}
+
+### Column {width="34%"}
+
+## Row {height="35%"}
+
+### Column {width="33%"}
 
 ```{r}
 ggplot() +
-  geom_col(
-    data = bar_df,
-    aes(x = factor(semester), y = n / 600, fill = family_income_level)
-  ) +
   stat_summary(
     data = df,
     aes(x = factor(semester), y = dropout * 100, color = study_mode, group = study_mode),
@@ -41,5 +58,89 @@ ggplot() +
     color = "Study Mode"
   )
 ```
+
+### Column {width="33%"}
+
+```{r}
+ggplot() +   
+  geom_col(
+    data = bar_df,
+    aes(x = factor(semester), y = n, fill = family_income_level)
+  ) +
+  labs(
+    x = "Semester (1st - 4th Year)",
+    y = "Dropout Amount",
+    fill = "Family Income",
+    color = "Study Mode"
+  )
+```
+
+### Column {width="33%"}
+
+```{r}
+ggplot() +   
+  geom_col(
+    data = bar_df,
+    aes(x = factor(semester), y = n, fill = family_income_level)
+  ) +
+  labs(
+    x = "Semester (1st - 4th Year)",
+    y = "Dropout Amount",
+    fill = "Family Income",
+    color = "Study Mode"
+  )
+```
+
+## Row {height = "35%"}
+
+### Column {width="33%"}
+
+```{r}
+ggplot() +   
+  geom_col(
+    data = bar_df,
+    aes(x = factor(semester), y = n, fill = family_income_level)
+  ) +
+  labs(
+    x = "Semester (1st - 4th Year)",
+    y = "Dropout Amount",
+    fill = "Family Income",
+    color = "Study Mode"
+  )
+```
+
+### Column {width="34%"}
+
+```{r}
+ggplot() +   
+  geom_col(
+    data = bar_df,
+    aes(x = factor(semester), y = n, fill = family_income_level)
+  ) +
+  labs(
+    x = "Semester (1st - 4th Year)",
+    y = "Dropout Amount",
+    fill = "Family Income",
+    color = "Study Mode"
+  )
+```
+
+### Column {width="33%"}
+
+```{r}
+ggplot() +   
+  geom_col(
+    data = bar_df,
+    aes(x = factor(semester), y = n, fill = family_income_level)
+  ) +
+  labs(
+    x = "Semester (1st - 4th Year)",
+    y = "Dropout Amount",
+    fill = "Family Income",
+    color = "Study Mode"
+  )
+```
+
+# Insight
 
 # About
